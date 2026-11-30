@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#111111">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="DukaanBuddy">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <title>Purchase | DukaanBuddy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h2>DukaanBuddy.</h2>
+    <nav aria-label="Main">
+            <a href="assistant.html"><span class="ico" aria-hidden="true">🎙</span><span class="lbl">Assistant</span></a>
+            <a href="dashboard.html"><span class="ico" aria-hidden="true">📊</span><span class="lbl">Dashboard</span></a>
+            <a class="active" aria-current="page" href="purchase.html"><span class="ico" aria-hidden="true">🛒</span><span class="lbl">Purchase</span></a>
+        </nav>
+    <button id="installButton" type="button" class="install hidden">⬇ Install app</button>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <p class="small-title">SHOP STOCK PLANNING</p>
+        <h1>Purchase List</h1>
+        <p>Manage the items you need to buy for your shop.</p>
+    </section>
+
+    <section class="box purchase-box">
+        <div class="section-heading">
+            <h2>My Purchase Items</h2>
+            <span id="purchaseCount">0 Items to buy</span>
+        </div>
+
+        <form id="purchaseForm" class="purchase-form">
+            <input type="text" id="purchaseInput" placeholder="Enter item name..." required autocomplete="off">
+            <button type="submit">+ Add Item</button>
+        </form>
+
+        <p id="purchaseStatus" class="status"></p>
+
+        <ul id="purchaseList"></ul>
+        <p id="purchaseEmpty" class="empty">Your purchase list is empty.</p>
+
+        <button id="clearDoneButton" type="button" class="secondary hidden">Clear purchased items</button>
+    </section>
+
+</main>
+
+<footer>DukaanBuddy © 2026</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

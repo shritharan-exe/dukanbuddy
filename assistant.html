@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#111111">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="DukaanBuddy">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <title>Assistant | DukaanBuddy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h2>DukaanBuddy.</h2>
+    <nav aria-label="Main">
+            <a class="active" aria-current="page" href="assistant.html"><span class="ico" aria-hidden="true">🎙</span><span class="lbl">Assistant</span></a>
+            <a href="dashboard.html"><span class="ico" aria-hidden="true">📊</span><span class="lbl">Dashboard</span></a>
+            <a href="purchase.html"><span class="ico" aria-hidden="true">🛒</span><span class="lbl">Purchase</span></a>
+        </nav>
+    <select id="language" aria-label="Language">
+        <option value="en-IN">English</option>
+        <option value="ta-IN">தமிழ்</option>
+    </select>
+    <button id="installButton" type="button" class="install hidden">⬇ Install app</button>
+</header>
+
+<main class="container assistant-page">
+
+    <div class="welcome">
+        <p class="small-title">YOUR SHOP ASSISTANT</p>
+        <h1>Hello! Welcome to DukaanBuddy.</h1>
+        <p>How can I help you today?</p>
+    </div>
+
+    <section class="assistant-card">
+
+        <div class="assistant-heading">
+            <span class="status-dot"></span>
+            <span>Assistant is ready</span>
+        </div>
+
+        <div class="mic-area">
+            <button id="micButton" class="mic-button" type="button" aria-label="Start voice command">
+                <span>🎙</span>
+            </button>
+            <h2>Talk to your Assistant</h2>
+            <p id="micStatus">Tap the microphone and say “Add customer” or “Add credit”</p>
+        </div>
+
+        <div class="command-area">
+            <label for="commandInput">Type your command</label>
+            <div class="input-row">
+                <input type="text" id="commandInput" placeholder="Example: Add 250 credit to Ramesh" autocomplete="off">
+                <button id="sendButton" type="button">Send</button>
+            </div>
+        </div>
+
+        <div class="transcript">
+            <p id="transcript">Your conversation will appear here.</p>
+        </div>
+
+        <div id="confirmation" class="confirmation hidden">
+            <h3>Please confirm</h3>
+            <p id="transactionDetails"></p>
+            <button id="confirmButton" type="button">Confirm</button>
+            <button id="cancelButton" type="button" class="secondary">Cancel</button>
+        </div>
+
+        <div class="response" aria-live="polite">
+            <h3>DukaanBuddy Response</h3>
+            <p id="responseText">Hello! I am ready to help manage your shop.</p>
+            <p id="responseNote" class="note"></p>
+            <div class="response-actions">
+                <button id="speakButton" type="button" class="secondary">🔊 Speak Response</button>
+                <label class="toggle"><input type="checkbox" id="autoSpeak"> Speak replies automatically</label>
+                <label class="toggle"><input type="checkbox" id="handsFree" checked> Hands-free: listen again after each question</label>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="examples">
+        <p>Tap an example to try it (or just say it):</p>
+        <button type="button" class="chip" data-text="Add customer">Add customer</button>
+        <button type="button" class="chip" data-text="Add credit">Add credit</button>
+        <button type="button" class="chip" data-text="Record payment">Record payment</button>
+        <button type="button" class="chip" data-text="Add customer Suresh">Add customer Suresh</button>
+        <button type="button" class="chip" data-text="Add 250 credit to Ramesh">Add 250 credit to Ramesh</button>
+        <button type="button" class="chip" data-text="Ramesh paid 100">Ramesh paid 100</button>
+        <button type="button" class="chip" data-text="Ramesh balance">Ramesh balance</button>
+        <button type="button" class="chip" data-text="Show today's summary">Show today's summary</button>
+        <button type="button" class="chip" data-text="Add rice to purchase list">Add rice to purchase list</button>
+        <button type="button" class="chip" data-text="Show purchase list">Show purchase list</button>
+    </div>
+
+</main>
+
+<footer>DukaanBuddy © 2026</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

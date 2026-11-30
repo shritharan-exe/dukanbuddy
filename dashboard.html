@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#111111">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="DukaanBuddy">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <title>Dashboard | DukaanBuddy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h2>DukaanBuddy.</h2>
+    <nav aria-label="Main">
+            <a href="assistant.html"><span class="ico" aria-hidden="true">🎙</span><span class="lbl">Assistant</span></a>
+            <a class="active" aria-current="page" href="dashboard.html"><span class="ico" aria-hidden="true">📊</span><span class="lbl">Dashboard</span></a>
+            <a href="purchase.html"><span class="ico" aria-hidden="true">🛒</span><span class="lbl">Purchase</span></a>
+        </nav>
+    <button id="installButton" type="button" class="install hidden">⬇ Install app</button>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <p class="small-title">SHOP OVERVIEW</p>
+        <h1>Dashboard</h1>
+        <p>Monitor your customers and shop transactions.</p>
+    </section>
+
+    <section class="stats">
+        <div class="card"><p>Total Customers</p><h2 id="totalCustomers">0</h2></div>
+        <div class="card"><p>Total Pending</p><h2 id="totalPending">₹0</h2></div>
+        <div class="card"><p>Today's Credit</p><h2 id="todayCredit">₹0</h2></div>
+        <div class="card"><p>Today's Payments</p><h2 id="todayPayments">₹0</h2></div>
+    </section>
+
+    <section class="box customer-box">
+        <div class="section-heading">
+            <h2>Customer Details</h2>
+        </div>
+
+        <form id="customerForm" class="add-form">
+            <input type="text" id="customerName" placeholder="Customer name (e.g. Ramesh)" required>
+            <input type="tel" id="customerPhone" inputmode="tel" placeholder="Phone number (optional)" autocomplete="off">
+            <button type="submit">+ Add Customer</button>
+        </form>
+        <p id="customerStatus" class="status"></p>
+
+        <input type="search" id="customerSearch" class="search" placeholder="Search customers…" autocomplete="off" aria-label="Search customers">
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr><th>Customer Name</th><th>Pending Balance</th><th>Action</th></tr>
+                </thead>
+                <tbody id="customerTable"></tbody>
+            </table>
+        </div>
+        <p id="customerEmpty" class="empty">No customers added yet.</p>
+    </section>
+
+    <section class="box">
+        <div class="section-heading"><h2>Recent Transactions</h2></div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr><th>Date</th><th>Customer</th><th>Type</th><th>Amount</th></tr>
+                </thead>
+                <tbody id="recentTable"></tbody>
+            </table>
+        </div>
+        <p id="recentEmpty" class="empty">No transactions yet. Use the Assistant to add credit or payments.</p>
+    </section>
+
+    <section class="box">
+        <div class="section-heading"><h2>Backup</h2></div>
+        <p class="note">Data lives only in this browser. Download a backup now and then.</p>
+        <div class="backup-row">
+            <button id="exportButton" type="button">⬇ Download Backup</button>
+            <label class="file-button secondary">⬆ Restore Backup
+                <input type="file" id="importInput" accept="application/json,.json" hidden>
+            </label>
+        </div>
+        <p id="backupStatus" class="status"></p>
+    </section>
+
+</main>
+
+<dialog id="customerDialog">
+    <h3 id="dialogName"></h3>
+    <a id="callLink" class="call-link hidden" href="#"></a>
+    <p id="dialogBalance" class="dialog-balance"></p>
+    <div class="table-container dialog-table">
+        <table>
+            <thead><tr><th>Date</th><th>Type</th><th>Amount</th></tr></thead>
+            <tbody id="dialogHistory"></tbody>
+        </table>
+    </div>
+    <p id="dialogEmpty" class="empty">No transactions yet.</p>
+
+    <form id="entryForm" class="entry-form">
+        <label for="entryAmount">Add an entry</label>
+        <div class="entry-row">
+            <input type="number" id="entryAmount" inputmode="decimal" min="0.01" step="0.01" placeholder="Amount ₹" required>
+            <button type="submit" data-type="credit" id="entryCredit">+ Credit</button>
+            <button type="submit" data-type="payment" id="entryPayment" class="secondary">− Payment</button>
+        </div>
+        <p id="entryStatus" class="status"></p>
+    </form>
+
+    <form id="phoneForm" class="entry-form">
+        <label for="dialogPhoneInput">Phone number (optional)</label>
+        <div class="entry-row">
+            <input type="tel" id="dialogPhoneInput" inputmode="tel" placeholder="e.g. 98765 43210" autocomplete="off">
+            <button type="submit" class="secondary">Save number</button>
+        </div>
+        <p id="phoneStatus" class="status"></p>
+    </form>
+
+    <div class="dialog-actions">
+        <button id="undoButton" type="button" class="secondary">Undo last entry</button>
+        <button id="deleteCustomerButton" type="button" class="danger">Delete customer</button>
+        <button id="closeDialog" type="button">Close</button>
+    </div>
+</dialog>
+
+<footer>DukaanBuddy © 2026</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
